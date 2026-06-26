@@ -1,0 +1,50 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "BloodCare";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>BloodCare</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-left">
+                <div class="login-logo">
+                    <i class="bi bi-heart-fill"></i>
+                </div>
+                <h1 class="display-5 fw-bold mb-2">BloodCare</h1>
+                <p class="lead opacity-75">Saving lives, together</p>
+            </div>
+            <div class="login-right d-flex flex-column justify-content-center">
+                <h2 class="fw-bold mb-1">Welcome</h2>
+                <p class="text-muted mb-4">Select your panel to continue</p>
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success mb-3">
+                        <i class="bi bi-check-circle"></i> @TempData["Success"]
+                    </div>
+                }
+
+                <div class="d-grid gap-3">
+                    <a href="/Account/AdminLogin" class="btn btn-outline-dark btn-lg py-3">
+                        <i class="bi bi-shield-lock me-2"></i>Admin Panel
+                    </a>
+                    <a href="/Account/HospitalLogin" class="btn btn-outline-primary btn-lg py-3">
+                        <i class="bi bi-hospital me-2"></i>Hospital Panel
+                    </a>
+                    <a href="/Account/DonorPortal" class="btn btn-outline-danger btn-lg py-3">
+                        <i class="bi bi-heart me-2"></i>Donor Panel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

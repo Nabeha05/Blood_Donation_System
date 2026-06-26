@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Search Donors";
+}
+
+<div class="page-header">
+    <h1><i class="bi bi-search"></i> Search Donors</h1>
+</div>
+
+<div class="card-modern p-4 mb-4">
+    <form method="post">
+        <div class="row align-items-end">
+            <div class="col-md-4">
+                <label class="form-label-modern">Blood Group</label>
+                <select name="bloodGroup" class="form-select" required>
+                    <option value="">Select...</option>
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label-modern">City</label>
+                <input type="text" name="city" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary-red w-100">
+                    <i class="bi bi-search"></i> SEARCH
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

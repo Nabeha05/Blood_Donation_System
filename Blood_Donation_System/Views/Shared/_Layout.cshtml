@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BloodCare</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="bg-light">
+    @{
+        var username = Context.Session.GetString("Username");
+        var role = Context.Session.GetString("Role");
+        var isLoggedIn = !string.IsNullOrEmpty(username);
+    }
+
+    @if (isLoggedIn)
+    {
+        <nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow-sm">
+            <div class="container-fluid px-4">
+                @{
+                    string brandHref = role == "Admin" ? Url.Action("Index", "Dashboard")!
+                        : role == "Hospital" ? Url.Action("Dashboard", "Hospital")!
+                        : role == "Donor" ? Url.Action("Dashboard", "Donor")!
+                        : "/";
+                }
+                <a class="navbar-brand fw-bold" href="@brandHref">
+                    <i class="bi bi-heart-fill me-2"></i>BloodCare
+                </a>
+                <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav me-auto">
+                        @if (role == "Admin")
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-grid"></i> Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Donors" asp-action="Index"><i class="bi bi-people"></i> Donors</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Hospitals"><i class="bi bi-hospital"></i> Hospitals</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Emergency" asp-action="Index"><i class="bi bi-exclamation-triangle"></i> All Requests</a></li>
+                        }
+                        else if (role == "Hospital")
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Hospital" asp-action="Dashboard"><i class="bi bi-grid"></i> Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Hospital" asp-action="CreateRequest"><i class="bi bi-plus-circle"></i> New Request</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Hospital" asp-action="MyRequests"><i class="bi bi-list-check"></i> My Requests</a></li>
+                        }
+                        else if (role == "Donor")
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Donor" asp-action="Dashboard"><i class="bi bi-grid"></i> Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Donor" asp-action="MyDonations"><i class="bi bi-heart"></i> My Donations</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Donor" asp-action="Profile"><i class="bi bi-person"></i> Profile</a></li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">
+                                <i class="bi bi-person-circle"></i> @username (@role)
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    }
+
+    <main class="@(isLoggedIn ? "container-fluid px-4 py-4" : "")">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                <i class="bi bi-check-circle"></i> @TempData["Success"]
+                <button class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/realtime-sync.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

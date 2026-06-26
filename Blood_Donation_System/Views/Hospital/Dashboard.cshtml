@@ -1,0 +1,119 @@
+﻿@model List<BloodDonationSystem.Models.EmergencyRequest>
+@{
+    ViewData["Title"] = "Hospital Dashboard";
+    var hospital = ViewBag.Hospital as BloodDonationSystem.Models.Hospital;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Welcome, @hospital.Name</h1>
+        <p class="text-muted mb-0">@hospital.City · @hospital.LicenseNumber</p>
+    </div>
+    <a href="/Hospital/CreateRequest" class="btn btn-primary-red px-4">
+        <i class="bi bi-plus-circle"></i> Create Request
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card yellow">
+            <div class="stat-label">Pending</div>
+            <div class="stat-number">@ViewBag.PendingCount</div>
+            <div class="text-warning small"><i class="bi bi-clock"></i> Awaiting donor</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card green">
+            <div class="stat-label">Accepted</div>
+            <div class="stat-number">@ViewBag.AcceptedCount</div>
+            <div class="text-success small"><i class="bi bi-check-circle"></i> Donor assigned</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card blue">
+            <div class="stat-label">Completed</div>
+            <div class="stat-number">@ViewBag.CompletedCount</div>
+            <div class="text-primary small"><i class="bi bi-trophy"></i> Successful</div>
+        </div>
+    </div>
+</div>
+
+<div class="card-modern p-4">
+    <h5 class="fw-bold mb-3">Your Recent Requests</h5>
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted text-center py-4">No requests yet. Click "Create Request" to start.</p>
+    }
+    else
+    {
+        <table class="table table-hover">
+            <thead>
+                <tr class="text-muted small">
+                    <th>ID</th>
+                    <th>PATIENT</th>
+                    <th>BLOOD</th>
+                    <th>UNITS</th>
+                    <th>URGENCY</th>
+                    <th>STATUS</th>
+                    <th>DONOR</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td>#@r.RequestID</td>
+                        <td class="fw-semibold">@r.PatientName</td>
+                        <td><span class="badge-blood">@r.BloodGroup</span></td>
+                        <td>@r.UnitsNeeded</td>
+                        <td>
+                            @if (r.Urgency == "Critical")
+                            {
+                                <span class="badge bg-danger">Critical</span>
+                            }
+                            else if (r.Urgency == "Urgent")
+                            {
+
+                                <span class="badge bg-warning text-dark">Urgent</span>
+                            }
+                            else
+                            {
+
+                                <span class="badge bg-info">Normal</span>
+                            }
+                        </td>
+                        <td>
+                            @if (r.Status == "Pending")
+                            {
+                                <span class="badge bg-secondary">Pending</span>
+                            }
+                            else if (r.Status == "Accepted")
+                            {
+
+                                <span class="badge bg-success">Accepted</span>
+                            }
+                            else if (r.Status == "Completed")
+                            {
+
+                                <span class="badge bg-primary">Completed</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(r.AcceptedDonorName))
+                            {
+                                <small>
+                                    <strong>@r.AcceptedDonorName</strong><br />
+                                    <span class="text-muted">@r.AcceptedDonorPhone</span>
+                                </small>
+                            }
+                            else
+                            {
+                                <small class="text-muted">—</small>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

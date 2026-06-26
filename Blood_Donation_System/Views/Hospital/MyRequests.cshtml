@@ -1,0 +1,90 @@
+﻿@{
+    ViewData["BodyAttribute"] = "data-sync-endpoint=\"/Api/HospitalUpdates\"";
+}
+@model List<BloodDonationSystem.Models.EmergencyRequest>
+@{
+    ViewData["Title"] = "My Requests";
+}
+
+<div class="page-header">
+    <h1>My Requests</h1>
+    <a href="/Hospital/CreateRequest" class="btn btn-primary-red px-4">
+        <i class="bi bi-plus-circle"></i> New Request
+    </a>
+</div>
+
+<div class="card-modern p-4">
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted text-center py-5">
+            <i class="bi bi-inbox" style="font-size:40px;"></i><br />
+            No requests yet
+        </p>
+    }
+    else
+    {
+        @foreach (var r in Model)
+        {
+            <div class="border rounded p-3 mb-3" id="request-@r.RequestID">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <h6 class="mb-1">Request #@r.RequestID — @r.PatientName</h6>
+                        <small class="text-muted">@r.CreatedAt.ToString("dd MMM, HH:mm")</small>
+                    </div>
+                    <div>
+                        @if (r.Urgency == "Critical")
+                        {
+                            <span class="badge bg-danger me-1">Critical</span>
+                        }
+                        else if (r.Urgency == "Urgent")
+                        {
+
+                            <span class="badge bg-warning text-dark me-1">Urgent</span>
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-info me-1">Normal</span>
+                        }
+
+                        @if (r.Status == "Pending")
+                        {
+                            <span class="badge bg-secondary status-badge">Pending</span>
+                        }
+                        else if (r.Status == "Accepted")
+                        {
+
+                            <span class="badge bg-success status-badge">Accepted</span>
+                        }
+                        else if (r.Status == "Completed")
+                        {
+
+                            <span class="badge bg-primary status-badge">Completed</span>
+                        }
+                    </div>
+                </div>
+                <div class="row small">
+                    <div class="col-md-3"><strong>Blood:</strong> <span class="badge-blood">@r.BloodGroup</span></div>
+                    <div class="col-md-3"><strong>Units:</strong> @r.UnitsNeeded</div>
+                </div>
+                @if (!string.IsNullOrEmpty(r.AcceptedDonorName))
+                {
+                    <div class="alert alert-success mt-3 mb-0">
+                        <strong><i class="bi bi-person-check"></i> Donor Assigned:</strong>
+                        @r.AcceptedDonorName · 📞 @r.AcceptedDonorPhone
+                        <br /><small class="text-muted">Accepted @r.AcceptedAt?.ToString("dd MMM, HH:mm")</small>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(r.Notes))
+                {
+                    <p class="text-muted small mt-2 mb-0"><i class="bi bi-sticky"></i> @r.Notes</p>
+                }
+            </div>
+        }
+    }
+</div>
+@section Scripts {
+    <script>
+        $('body').data('sync-endpoint', '/Api/HospitalUpdates');
+    </script>
+}

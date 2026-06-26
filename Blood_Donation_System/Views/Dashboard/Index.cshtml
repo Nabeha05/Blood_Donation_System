@@ -1,0 +1,119 @@
+﻿@model BloodDonationSystem.Models.DashboardStats
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Welcome back, @ViewBag.Username</h1>
+        <p class="text-muted mb-0">Here's what's happening today</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/Donors/Register" class="btn btn-primary-red px-4">
+            <i class="bi bi-plus-circle"></i> Add Donor
+        </a>
+        <a href="/Admin/RegisterHospital" class="btn btn-outline-primary px-4">
+            <i class="bi bi-hospital"></i> Register Hospital
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Total Donors</div>
+            <div class="stat-number">@Model.TotalDonors</div>
+            <div class="text-muted small"><i class="bi bi-people"></i> Registered</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card green">
+            <div class="stat-label">Available Now</div>
+            <div class="stat-number">@Model.AvailableDonors</div>
+            <div class="text-success small"><i class="bi bi-check-circle"></i> Ready to donate</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card yellow">
+            <div class="stat-label">Open Requests</div>
+            <div class="stat-number">@Model.OpenRequests</div>
+            <div class="text-warning small"><i class="bi bi-clock"></i> Pending</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card blue">
+            <div class="stat-label">Total Requests</div>
+            <div class="stat-number">@Model.TotalRequests</div>
+            <div class="text-primary small"><i class="bi bi-list-check"></i> All time</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-modern p-4">
+            <h5 class="fw-bold mb-3">Recent Donors</h5>
+            <table class="table table-hover">
+                <thead>
+                    <tr class="text-muted small">
+                        <th>NAME</th>
+                        <th>BLOOD</th>
+                        <th>CITY</th>
+                        <th>PHONE</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in ViewBag.RecentDonors as List<BloodDonationSystem.Models.Donor>)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@d.Name</td>
+                            <td><span class="badge-blood">@d.BloodGroup</span></td>
+                            <td>@d.City</td>
+                            <td>@d.Phone</td>
+                            <td>
+                                @if (d.Availability)
+                                {
+                                    <span class="badge bg-success">Available</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Unavailable</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-modern p-4">
+            <h5 class="fw-bold mb-3">Recent Requests</h5>
+            @foreach (var r in ViewBag.RecentRequests as List<BloodDonationSystem.Models.EmergencyRequest>)
+            {
+                <div class="border-bottom pb-3 mb-3">
+                    <div class="d-flex justify-content-between">
+                        <strong>@r.PatientName</strong>
+                        <span class="badge-blood">@r.BloodGroup</span>
+                    </div>
+                    <div class="text-muted small">@r.Hospital, @r.City</div>
+                    <div class="mt-1">
+                        @if (r.Urgency == "Critical")
+                        {
+                            <span class="badge bg-danger">Critical</span>
+                        }
+                        else if (r.Urgency == "Urgent")
+                        {
+                            <span class="badge bg-warning text-dark">Urgent</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-info">Normal</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

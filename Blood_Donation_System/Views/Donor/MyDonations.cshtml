@@ -1,0 +1,40 @@
+﻿@model List<BloodDonationSystem.Models.EmergencyRequest>
+@{
+    ViewData["Title"] = "My Donations";
+}
+
+<div class="page-header">
+    <h1>My Donation History</h1>
+</div>
+
+<div class="card-modern p-4">
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted text-center py-5">No donations yet</p>
+    }
+    else
+    {
+        @foreach (var r in Model)
+        {
+            <div class="border rounded p-3 mb-3">
+                <h6 class="mb-1">@r.Hospital - @r.PatientName</h6>
+                <small class="text-muted">@r.City · @r.AcceptedAt?.ToString("dd MMM yyyy")</small>
+                <div class="row mt-2 small">
+                    <div class="col-md-3"><strong>Blood:</strong> <span class="badge-blood">@r.BloodGroup</span></div>
+                    <div class="col-md-3"><strong>Units:</strong> @r.UnitsNeeded</div>
+                    <div class="col-md-3">
+                        @if (r.Status == "Accepted")
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else if (r.Status == "Completed")
+                        {
+
+                            <span class="badge bg-primary">Completed</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

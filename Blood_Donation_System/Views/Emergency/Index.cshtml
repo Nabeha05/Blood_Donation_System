@@ -1,0 +1,81 @@
+﻿@model List<BloodDonationSystem.Models.EmergencyRequest>
+@{
+    ViewData["Title"] = "All Emergency Requests";
+}
+
+<div class="page-header">
+    <div>
+        <h1>All Emergency Requests</h1>
+        <p class="text-muted mb-0">@Model.Count total · @Model.Count(r => r.Status == "Pending") pending</p>
+    </div>
+</div>
+
+<div class="card-modern p-4">
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted text-center py-5">No requests yet</p>
+    }
+    else
+    {
+        @foreach (var r in Model)
+        {
+            <div class="border rounded p-3 mb-3" id="request-@r.RequestID">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h6 class="mb-1">Request #@r.RequestID — @r.PatientName</h6>
+                        <small class="text-muted">@r.Hospital · @r.City · @r.CreatedAt.ToString("dd MMM, HH:mm")</small>
+                    </div>
+                    <div>
+                        @if (r.Urgency == "Critical")
+                        {
+                            <span class="badge bg-danger me-1">Critical</span>
+                        }
+                        else if (r.Urgency == "Urgent")
+                        {
+
+                            <span class="badge bg-warning text-dark me-1">Urgent</span>
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-info me-1">Normal</span>
+                        }
+
+                        @if (r.Status == "Pending")
+                        {
+                            <span class="badge bg-secondary status-badge">Pending</span>
+                        }
+                        else if (r.Status == "Accepted")
+                        {
+
+                            <span class="badge bg-success status-badge">Accepted</span>
+                        }
+                        else if (r.Status == "Completed")
+                        {
+
+                            <span class="badge bg-primary status-badge">Completed</span>
+                        }
+                    </div>
+                </div>
+                <div class="row small mt-2">
+                    <div class="col-md-3"><strong>Blood:</strong> <span class="badge-blood">@r.BloodGroup</span></div>
+                    <div class="col-md-3"><strong>Units:</strong> @r.UnitsNeeded</div>
+                </div>
+                @if (!string.IsNullOrEmpty(r.AcceptedDonorName))
+                {
+                    <div class="alert alert-success mt-3 mb-0">
+                        <strong><i class="bi bi-person-check"></i> Donor:</strong>
+                        @r.AcceptedDonorName · 📞 @r.AcceptedDonorPhone
+                        @if (r.Status == "Accepted")
+                        {
+                            <a href="/Emergency/MarkCompleted/@r.RequestID" class="btn btn-primary btn-sm float-end"
+                               onclick="return confirm('Mark this donation as completed?')">
+                                <i class="bi bi-check-circle"></i> Mark Completed
+                            </a>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>
